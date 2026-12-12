@@ -30,9 +30,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-DiW2ThCQ.js"></script>
+    <script type="module" crossorigin src="./assets/index-iATAVN31.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-B0IofFJO.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Bj-k9H_z.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CUizGt4K.css">
   </head>
   <body>
     <div id="warmup-overlay" class="warmup-overlay" aria-live="polite">
@@ -115,9 +115,20 @@
         <div class="hud-drawer" id="hud-drawer">
           <button id="pause-btn" class="chip">Pause</button>
           <button id="view" class="chip"></button>
+          <button id="sound-btn" class="chip" type="button" title="Toggle sound (N)">Sound: On</button>
+          <button id="map-btn" class="chip" type="button" title="Toggle ink radar (M)">Map (M)</button>
+          <button id="stamps-btn" class="chip stamps-chip" type="button" title="Contracts & Ink Stamps (L)">Stamps</button>
           <button id="coop-btn" class="chip coop-chip">Co-op</button>
           <button id="test-btn" class="chip dev-chip">Test panel (Tab)</button>
         </div>
+      </div>
+      <div id="combo-pill" class="combo-pill" hidden>
+        <div class="combo-top">
+          <span id="combo-mult" class="combo-mult">×1.0</span>
+          <span id="combo-label" class="combo-label">FLOW</span>
+          <span id="combo-score" class="combo-score"></span>
+        </div>
+        <div class="fever-track"><div id="fever-fill" class="fever-fill"></div></div>
       </div>
       <div id="wip-pill" class="wip-pill" hidden>Early WIP · Beyond the paper is not final gameplay</div>
       <div id="quest" hidden>
@@ -158,6 +169,7 @@
         <div id="result-blots" class="earned"></div>
         <div class="buttons">
           <button id="open-tree" class="btn">Upgrades</button>
+          <button id="open-ledger" class="btn ledger-btn" type="button">Stamps</button>
           <button id="watch-replay" class="btn replay-btn" hidden>Watch Replay</button>
           <button id="go-again" class="btn primary">Go again</button>
         </div>
@@ -252,12 +264,21 @@
         <div class="case-title">Pen Display Case</div>
         <div id="pen-card" class="pen-card">
           <div id="pen-card-name" class="pen-title"></div>
+          <div id="pen-card-mastery" class="pen-mastery" hidden></div>
           <div id="pen-card-blurb" class="pen-blurb"></div>
           <div id="pen-card-ink" class="pen-ink"><span>Ink</span><span id="pen-card-swatch" class="ink-stroke"></span></div>
+          <div id="pen-card-alchemy" class="pen-alchemy" hidden>
+            <div class="pen-alchemy-head">
+              <span>Ink Alchemy</span>
+              <span id="pen-card-alchemy-name" class="pen-alchemy-name">Pen Default</span>
+            </div>
+            <div id="pen-card-alchemy-grid" class="pen-alchemy-grid"></div>
+          </div>
           <div class="pen-stats"></div>
           <button type="button" id="pen-card-act" class="btn primary pen-act">Use this pen</button>
           <div id="pen-card-helper" class="pen-helper" hidden>
             <div id="pen-card-helper-level" class="pen-helper-level"></div>
+            <div id="pen-card-helper-aura" class="pen-helper-aura" hidden></div>
             <button type="button" id="pen-card-helper-act" class="btn pen-helper-act">Play along as helper</button>
           </div>
         </div>
